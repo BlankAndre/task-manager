@@ -99,7 +99,7 @@ int testUsers(Users *users, ErrorInfo *error){
     users->userCount--;
     users->buckets[hashValue] = NULL;
 
-    //3 test needs to test creating Usernames
+    //3 test: needs to test creating Usernames
     struct UserLists *createResult = createUser(string,users,error);
     int previousUserCount = users->userCount;
     //if it fails this that means either memory allocation error or the username already existed 
@@ -214,9 +214,63 @@ int testUsers(Users *users, ErrorInfo *error){
 }
 
 //TODO: write description that explains the return value
-int testLists(){
+int testLists(Users *users, ErrorInfo *error){
     //TODO: write the test
     //This will test the functions in lists.c
+
+    //1 test : needs to test createUserIfMissing
+
+    //1.1: needs to test if it doesn't create a user if the username already exists and if the error is properly dealt with
+
+    //1.2: needs to test if i can create user if one already exists in both different buckets and in the same bucket
+
+
+    //2 test: needs to test deleteUserIfExists 
+
+    //2.1: needs to test if deleteUserIfExists can deal with errors correctly and rejects an attempt to delete something that doesn't exist
+
+    //2.2: needs to test if deleteUserIfExists can delete users in a bucket with users already in it (collision)
+
+    //2.3 needs to test if deleteUserIfExists can delete users in a bucket with no more users (only one user in the list)
+
+
+    //3 test: needs to test addTask
+    
+    //3.1: needs to test if the addTask can create the task if the user doesn't exist
+
+    //3.2: needs to test if the addTask can create the task if the user already exists but has no tasks
+
+    //3.3: needs to test if the addTask can create the task if the user already exists and already has a task (collision)
+
+    //3.4: verify that tasks are added on to the txt ? i think i should test this in storage
+
+
+    //4 test: needs to test updateTask
+    
+    //4.1: needs to test if the updateTask can update a task if only one user exists in the entire list
+
+    //4.2: needs to test if the updateTask can update a task if more than one user exist in list (not collision)
+
+    //4.3: needs to test if the updateTask fails when the user doesn't exist
+
+    //4.4: needs to test if the updateTask can update a task if more than one user exist in the bucket (collision)
+
+
+    //5 test: needs to test removeTask
+
+    //5.1: needs to test if the removeTask can remove a task if there is only one task in the user
+
+    //5.2: needs to test if the removeTask can remove a task if there are multiple tasks in the user
+
+    //5.3: needs to test if the removeTask fails when given a taskId that doesn't exist
+
+    //5.4: needs to test if the removeTask fails when given an invalid argument (other than taskId)
+
+    //5.5: needs to test if the removeTask fails when given an incorrect category
+
+    //5.6: needs to test multiple valid task deletions 
+
+    //5.7: needs to test multiple invalid task deletions when the tasks ids outnumber the amount of tasks the user has  
 
     return 0;//if the test doesn't return earlier than this line it means it passed
 }

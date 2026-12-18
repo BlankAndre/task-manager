@@ -13,12 +13,12 @@
 
 //also every function will include ErrorInfo error as arg so i won't meantion that in the TODO:
 
-int createUserIfMissing(char *username, Users *users, ErrorInfo *error){
+struct UserLists *createUserIfMissing(char *username, Users *users, ErrorInfo *error){
     //TODO:
     //createUserIfMissing: receives username
     //calls createUser and handles the error it might receive 
 
-    return error->code;
+    return NULL;
 }
 
 int deleteUserIfExists(char *username, Users *users, ErrorInfo *error){
@@ -32,7 +32,7 @@ int deleteUserIfExists(char *username, Users *users, ErrorInfo *error){
 int addTask(char *username,Categories category,ErrorInfo *error){
     //TODO: 
     //addTask: receives a username and the category
-    //asks getUser for the node with that specific username 
+    //asks createUserIfMissing for the node with that specific username 
     //and the places the task based on the category
     //calls a storage.c function to add the task onto the txt
     return error->code;

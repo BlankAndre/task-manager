@@ -6,6 +6,7 @@
 //I will add more if needed but for now this is enough to serve as a skeleton
 #define ERROR_INVALID_LENGTH -1
 #define ERROR_OPERATION_FAILED -2  
+#define ERROR_MEMORY_ALLOCATION -4
 #define ERROR_TEST_FAILED -5
 #define ERROR_INVALID_ARGUMENT -11
 
