@@ -6,15 +6,16 @@
 #include "lists.h"
 #include "storage.h"
 #include "testData.h"
+#include "types.h"
 #include "users.h"
 
-int testHash(Users *users, ErrorInfo *error);
-int testCreate();
-int testRead();
-int testDelete();
-int testUpdate();
-void findHashCollisionsHelper();
+//tests
+int testUsers(Users *users, ErrorInfo *error);
+int testLists();
+int testStorage();
 
+//test helpers
+void findHashCollisionsHelper();
 
 //Wil contain the functions related to testing the program 
 
@@ -26,10 +27,14 @@ int main(){
     ErrorInfo error = {0};
 
     //findHashCollisionsHelper();
-    //TODO: call the test functions 
-    errorCode = testHash(&users,&error);
-    memmove(testName,"testHash",strlen("testHash") + 1);
-    //if a test fails I will update the errorFinal so that the it returns the test number where it failed
+    errorCode = testUsers(&users,&error);
+    memmove(testName,"testUsers",strlen("testUsers") + 1);
+
+    errorCode = testLists(&users,&error);
+    memmove(testName,"testLists",strlen("testLists") + 1);
+
+    errorCode = testStorage(&users,&error);
+    memmove(testName,"testStorage",strlen("testStorage") + 1);
 
     if(errorCode != 0){
         printf("\nFAIL: the test \"%s\" ended with error \"%d\"",testName,errorCode);
@@ -50,9 +55,8 @@ int main(){
 //return 18,19,20 test 8.2: getUser
 //return 21,22,23,24,25,26,27,28,29,30 test 8.3: deleteUser, getUser
 //return 31 test 9: deleteUser
-int testHash(Users *users, ErrorInfo *error){
-    //TODO: write the test
-    
+int testUsers(Users *users, ErrorInfo *error){
+
     char *string = "testing";
     //string2,3,4 have the same hashCode == 47
     char *string2 = "ai";
@@ -210,40 +214,17 @@ int testHash(Users *users, ErrorInfo *error){
 }
 
 //TODO: write description that explains the return value
-int testCreate(){
+int testLists(){
     //TODO: write the test
-
-    //This will test the creating lists and saving it in the .txt 
-    //will have to include a argument just for testing that asks if should write or append
-    //or perhaps writes in a diferent txt file just for testing
+    //This will test the functions in lists.c
 
     return 0;//if the test doesn't return earlier than this line it means it passed
 }
 
 //TODO: write description that explains the return value
-int testRead(){
+int testStorage(){
     //TODO: write the test
-
-    //This will test reading the txt in normal situations 
-
-    return 0;//if the test doesn't return earlier than this line it means it passed
-}
-
-//TODO: write description that explains the return value
-int testDelete(){
-    //TODO: write the test
-
-    //This will test deleting the txt(parts of it not the whole file), nodes, list(one node or one list or all of them) 
-    //in normal situations
-
-    return 0;//if the test doesn't return earlier than this line it means it passed
-}
-
-//TODO: write description that explains the return value
-int testUpdate(){
-    //TODO: write the test
-
-    //This will test the updating the list and txt in normal situations
+    //This will tests the functions in storage.c
 
     return 0;//if the test doesn't return earlier than this line it means it passed
 }
