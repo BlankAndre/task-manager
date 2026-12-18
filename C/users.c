@@ -3,7 +3,7 @@
 #include <stdlib.h>
 
 #include "errors.h"//check if the file returns any type of error if not remove this include
-#include "lists.h"
+#include "types.h"
 #include "users.h"
 
 //This file will contain the logic around creating hash, searching the "bucket" array, creating and deleting users
@@ -54,14 +54,13 @@ struct UserLists *createUser(const char *string, Users *users, ErrorInfo *error)
     int length = strlen(string) + 1;
     node->username = malloc(length);
     if(node->username == NULL){
-        //TODO: set error ERROR_MEMORY_ALLOCATION
+        //TODO: set error ERROR_MEMORY_ALLOCATION and free node
         return NULL;
     }
 
     //TODO: check this block again i altered the fields in UserLists and need to check if this is still correct
     if(users->buckets[hashCode] == NULL){
         users->buckets[hashCode] = node;
-        node->nextptr = NULL;
         node->previousptr = NULL;
     }else{
         struct UserLists *previousNode = users->buckets[hashCode];
@@ -84,9 +83,6 @@ struct UserLists *createUser(const char *string, Users *users, ErrorInfo *error)
 //decrements userCount as well as calling a function from list.c to delete the TaskList associated with that username
 int deleteUser(const char *string,Users *users,ErrorInfo *error){
     
-    //TODO: write logic that frees one single user (node), makes sure that all other nodes are linked correctly
-    //and updates the userCount
-
     unsigned int hashCode;
     struct UserLists *node = getUser(string,&hashCode,users);
 
@@ -105,8 +101,6 @@ int deleteUser(const char *string,Users *users,ErrorInfo *error){
                 node->nextptr->previousptr = node->previousptr;//p <- c <- n => p <- n
             }
         }else{
-            //TODO: write logic in case there is only one node in this index of bucket 
-            //i have to make it so the bucket[hashCode] == NULL at the end
             users->buckets[hashCode] = NULL;
         }
 
